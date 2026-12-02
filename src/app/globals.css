@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --pholo-green: #16a34a;
+  --pholo-black: #0a0a0a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-pholo-black antialiased transition-colors duration-300;
+}
+
+.dark body {
+  @apply bg-zinc-950 text-zinc-100;
+}
+
+/* Dark mode: remap copy & accent colors (light-mode tokens are too dark on zinc surfaces) */
+@layer base {
+  .dark {
+    color-scheme: dark;
+  }
+
+  .dark .text-pholo-gray {
+    color: #d4d4d8;
+  }
+
+  .dark .text-pholo-muted {
+    color: #a1a1aa;
+  }
+
+  .dark .text-pholo-muted-strong {
+    color: #d4d4d8;
+  }
+
+  .dark .text-pholo-black {
+    color: #fafafa;
+  }
+
+  .dark .text-pholo-green {
+    color: #4ade80;
+  }
+
+  .dark .text-pholo-green-dark {
+    color: #4ade80;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-pholo-green px-7 py-3.5 text-sm font-semibold text-white shadow-xl shadow-pholo-green/25 ring-1 ring-white/20 transition duration-300 hover:bg-pholo-green-dark hover:shadow-pholo-green/35;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full border border-white/25 bg-white/[0.07] px-7 py-3.5 text-sm font-semibold text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] backdrop-blur-md transition duration-300 hover:border-white/40 hover:bg-white/[0.12];
+  }
+
+  .hero-glass {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.04) 45%,
+      rgba(10, 10, 10, 0.35) 100%
+    );
+    backdrop-filter: blur(20px) saturate(1.2);
+  }
+
+  .contact-form-card {
+    background: linear-gradient(150deg, #0a0a0a 0%, #0a0a0a 35%, #0c1a12 65%, #15803d 140%);
+    border: 1px solid rgb(22 163 74 / 0.22);
+    box-shadow: 0 25px 50px -12px rgb(22 163 74 / 0.15);
+  }
+
+  .hero-mesh {
+    background-image: radial-gradient(circle at 20% 50%, rgba(34, 197, 94, 0.12) 0%, transparent 45%),
+      radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.06) 0%, transparent 40%),
+      linear-gradient(
+        to bottom,
+        transparent 0%,
+        transparent 60%,
+        rgba(10, 10, 10, 0.15) 100%
+      );
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Opacity variants of pholo-black on dark surfaces */
+  .dark .text-pholo-black\/70 {
+    color: #d4d4d8;
+  }
+
+  .dark .text-pholo-black\/80 {
+    color: #e4e4e7;
+  }
+
+  .dark .text-pholo-black\/65 {
+    color: #d4d4d8;
+  }
+
+  .dark .border-black\/\[0\.06\] {
+    border-color: rgb(255 255 255 / 0.14);
+  }
+
+  .dark .border-black\/\[0\.08\] {
+    border-color: rgb(255 255 255 / 0.16);
+  }
+
+  .dark .bg-pholo-green\/10 {
+    background-color: rgb(74 222 128 / 0.16);
+  }
+
+  .dark .bg-pholo-green\/15 {
+    background-color: rgb(74 222 128 / 0.2);
+  }
+
+  .dark .bg-pholo-green\/20 {
+    background-color: rgb(74 222 128 / 0.22);
+  }
+
+  /* Secondary copy on light backgrounds — higher contrast than opacity/50 greys */
+  .text-on-light-muted {
+    @apply text-pholo-muted;
+  }
+
+  .text-on-light-caption {
+    @apply text-pholo-muted-strong;
+  }
+
+  .section-brand {
+    @apply bg-pholo-green text-white;
+  }
+
+  .section-brand-deep {
+    @apply bg-pholo-green-dark text-white;
+  }
+
+  .theme-surface {
+    @apply bg-white dark:bg-zinc-950;
+  }
+
+  .theme-card {
+    @apply border border-black/[0.06] bg-white shadow-sm dark:border-white/15 dark:bg-zinc-800 dark:shadow-black/40;
+  }
+
+  .theme-heading {
+    @apply text-pholo-black dark:text-zinc-50;
+  }
+
+  .theme-body {
+    @apply text-pholo-gray dark:text-zinc-300;
+  }
+
+}
+
+.orbit-spin {
+  transform-origin: 50% 100%;
+  animation: orbit-rotate linear infinite;
+}
+
+.orbit-counter {
+  animation: orbit-rotate linear infinite reverse;
+}
+
+.orbit-reverse {
+  animation-direction: reverse;
+}
+
+.orbit-counter-reverse {
+  animation-direction: normal;
+}
+
+.orbit-float {
+  animation: orbit-bob 4.5s ease-in-out infinite;
+}
+
+.marquee-track {
+  animation: marquee 42s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes orbit-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
